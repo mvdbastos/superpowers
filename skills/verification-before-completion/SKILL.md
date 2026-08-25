@@ -130,6 +130,16 @@ From 24 failure memories:
 - Implications of success
 - ANY communication suggesting completion/correctness
 
+## Coverage Claims Must Match Executed Evidence
+
+For migrations, security controls, and integration matrices, separate three categories in the final report:
+
+1. **Executed:** a real command exercised the behavior against the target dependency (for example, disposable PostgreSQL).
+2. **Static/unit assurance:** source or unit tests verify ordering, names, or configuration but did not execute the dependency behavior.
+3. **Unverified:** a requested matrix case was not run.
+
+Never label the overall task `DONE` when a user explicitly requested matrix cases remain unverified; use `DONE_WITH_CONCERNS` and name the exact missing cases. A happy-path integration run does not prove duplicate rollback, populated bootstrap failure, or both concurrency winner orderings. Before committing, compare the user's requested verification list line-by-line with the commands actually run and include the evidence or gap for each item.
+
 ## The Bottom Line
 
 **No shortcuts for verification.**
